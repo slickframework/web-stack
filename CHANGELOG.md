@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [v2.0.18] - 2026-12-21
+### Fixed
+- Console failed to boot on Symfony Console 8 (`Call to undefined method Application::add()`):
+  commands are now registered with `Application::addCommand()`.
+- Console command discovery read the command name through `Command::getDefaultName()`, which was
+  removed in Symfony 8; the name is now read directly from the `#[AsCommand]` attribute.
+### Changed
+- `symfony/console` constraint raised to `^7.4 || ^8.0`, since `addCommand()` exists only from 7.4.
+
 ## [v2.0.17] - 2026-12-21
 ### Changed
 - Composer constraints no longer depend on development versions, so the package can be installed
@@ -190,7 +199,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Added
 - First release 
 
-[Unreleased]: https://github.com/slickframework/web-stack/compare/v2.0.17...HEAD
+[Unreleased]: https://github.com/slickframework/web-stack/compare/v2.0.18...HEAD
+[v2.0.18]: https://github.com/slickframework/web-stack/compare/v2.0.17...v2.0.18
 [v2.0.17]: https://github.com/slickframework/web-stack/compare/v2.0.16...v2.0.17
 [v2.0.16]: https://github.com/slickframework/web-stack/compare/v2.0.15...v2.0.16
 [v2.0.15]: https://github.com/slickframework/web-stack/compare/v2.0.14...v2.0.15
