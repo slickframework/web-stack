@@ -1,4 +1,4 @@
-FROM fsilva/php:8.2-apache
+FROM fsilva/php:8.3-apache
 
 ARG ENABLE_XDEBUG_FOR_MAC=no
 

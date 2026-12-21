@@ -47,8 +47,8 @@ final class SecurityModule extends AbstractModule implements ConsoleModuleInterf
      */
     public function configureConsole(Application $cli, ContainerInterface $container): void
     {
-        $cli->add($container->get(HashPassword::class));
-        $cli->add($container->get(GenerateSecretCommand::class));
+        $cli->addCommand($container->get(HashPassword::class));
+        $cli->addCommand($container->get(GenerateSecretCommand::class));
     }
 
     /**

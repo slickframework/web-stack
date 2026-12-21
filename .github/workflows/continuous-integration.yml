@@ -9,18 +9,29 @@ env:
 
 jobs:
   tests:
-    name: "CI"
+    name: "CI (PHP ${{ matrix.php-version }})"
     runs-on: ubuntu-latest
+    continue-on-error: ${{ matrix.experimental }}
     strategy:
+      fail-fast: false
       matrix:
         php-version:
-          - "8.2"
           - "8.3"
           - "8.4"
+          - "8.5"
         dependencies: [ highest ]
+        experimental: [ false ]
+        coverage: [ xdebug ]
+        include:
+          # Unreleased PHP version: failures are allowed and don't break the build
+          - php-version: "8.6"
+            dependencies: highest
+            experimental: true
+            coverage: none
+            composer-extra-flags: "--ignore-platform-req=php+"
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         name: "Checkout"
         with:
           fetch-depth: 0  # Shallow clones should be disabled for a better relevancy of analysis
@@ -28,24 +39,24 @@ jobs:
       - name: "Install PHP"
         uses: "shivammathur/setup-php@v2"
         with:
-          coverage: "xdebug"
+          coverage: "${{ matrix.coverage }}"
           php-version: "${{ matrix.php-version }}"
           extensions: json
 
       - name: Get composer cache directory
         id: composercache
-        run: echo "::set-output name=dir::$(composer config cache-files-dir)"
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
 
       - name: Cache dependencies
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ${{ steps.composercache.outputs.dir }}
-          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.json') }}
-          restore-keys: ${{ runner.os }}-composer-
+          key: ${{ runner.os }}-php${{ matrix.php-version }}-composer-${{ hashFiles('**/composer.json') }}
+          restore-keys: ${{ runner.os }}-php${{ matrix.php-version }}-composer-
 
       - name: "Install latest dependencies"
         run: |
-          composer update ${{ env.COMPOSER_FLAGS }}
+          composer update ${{ env.COMPOSER_FLAGS }} ${{ matrix.composer-extra-flags }}
 
       - name: "Run tests"
-        run: "composer test"
+        run: composer test -- ${{ matrix.coverage == 'none' && '--no-coverage' || '' }}

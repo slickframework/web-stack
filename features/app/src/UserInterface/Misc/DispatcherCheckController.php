@@ -29,7 +29,7 @@ final class DispatcherCheckController
     public function simple(
         ServerRequestInterface $request,
         ConfigurationInterface $settings,
-        string $param = null
+        ?string $param = null
     ): ResponseInterface {
         return new Response(200, '
                 <h1>Web stack application demo</h1>
