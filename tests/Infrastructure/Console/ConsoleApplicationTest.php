@@ -36,7 +36,7 @@ class ConsoleApplicationTest extends TestCase
         $command->setCatchExceptions(true)->shouldBeCalled();
         $command->setCommandLoader(Argument::type(CommandLoaderInterface::class))->shouldBeCalled();
         $command->addCommands(Argument::type('array'))->shouldBeCalled();
-        $command->add(Argument::type(Command::class))->shouldBeCalled();
+        $command->addCommand(Argument::type(Command::class))->shouldBeCalled();
         $application = new ConsoleApplication(dirname(__DIR__, 3).'/features/app', $classLoader);
         $application->useCommandLine($command->reveal());
         $application->run();

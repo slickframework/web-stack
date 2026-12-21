@@ -107,7 +107,7 @@ final class FrontControllerModule extends AbstractModule implements
     public function configureConsole(Application $cli, ContainerInterface $container): void
     {
         $args = [null];
-        $cli->add($container->make(StackDisplayCommand::class, ...$args));
+        $cli->addCommand($container->make(StackDisplayCommand::class, ...$args));
     }
 
 

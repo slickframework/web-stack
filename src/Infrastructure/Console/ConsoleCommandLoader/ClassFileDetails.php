@@ -12,7 +12,9 @@ declare(strict_types=1);
 namespace Slick\WebStack\Infrastructure\Console\ConsoleCommandLoader;
 
 use Slick\WebStack\Infrastructure\Exception\InvalidCommandImplementation;
+use ReflectionClass;
 use SplFileInfo;
+use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 
 /**
@@ -78,9 +80,11 @@ final class ClassFileDetails
             );
         }
 
-        $callable = [$this->className, 'getDefaultName'];
-        $name = !is_callable($callable) ? null : $callable();
-        if (!is_string($name)) {
+        $attributes = $this->className !== null && class_exists($this->className)
+            ? (new ReflectionClass($this->className))->getAttributes(AsCommand::class)
+            : [];
+        $name = $attributes === [] ? null : $attributes[0]->newInstance()->name;
+        if (!is_string($name) || $name === '') {
             throw new InvalidCommandImplementation(
                 "Could not determine the command name. Did you add the #[AsCommand] attribute?]"
             );
