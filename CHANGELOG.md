@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [v2.0.19] - 2026-12-23
+### Fixed
+- `SecurityMiddleware` answered `403` to invalid or missing credentials when the profile has an
+  `accessControl` list. Invalid credentials now get the authenticator's response, and missing ones
+  the entry point's response or `401`. A user without the required role still gets `403`.
+
 ## [v2.0.18] - 2026-12-21
 ### Fixed
 - Console failed to boot on Symfony Console 8 (`Call to undefined method Application::add()`):
@@ -199,7 +205,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Added
 - First release 
 
-[Unreleased]: https://github.com/slickframework/web-stack/compare/v2.0.18...HEAD
+[Unreleased]: https://github.com/slickframework/web-stack/compare/v2.0.19...HEAD
+[v2.0.19]: https://github.com/slickframework/web-stack/compare/v2.0.18...v2.0.19
 [v2.0.18]: https://github.com/slickframework/web-stack/compare/v2.0.17...v2.0.18
 [v2.0.17]: https://github.com/slickframework/web-stack/compare/v2.0.16...v2.0.17
 [v2.0.16]: https://github.com/slickframework/web-stack/compare/v2.0.15...v2.0.16
