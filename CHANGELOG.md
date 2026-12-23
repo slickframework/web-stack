@@ -205,7 +205,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Added
 - First release 
 
-[Unreleased]: https://github.com/slickframework/web-stack/compare/v2.0.18...HEAD
+[Unreleased]: https://github.com/slickframework/web-stack/compare/v2.0.19...HEAD
+[v2.0.19]: https://github.com/slickframework/web-stack/compare/v2.0.18...v2.0.19
 [v2.0.18]: https://github.com/slickframework/web-stack/compare/v2.0.17...v2.0.18
 [v2.0.17]: https://github.com/slickframework/web-stack/compare/v2.0.16...v2.0.17
 [v2.0.16]: https://github.com/slickframework/web-stack/compare/v2.0.15...v2.0.16
